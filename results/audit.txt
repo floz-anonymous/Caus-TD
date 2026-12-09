@@ -1,0 +1,18 @@
+=== AUDIT (pHash 64-bit; clusters via union-find incl. exact md5 copies) ===
+t<= 0 | OvUS-301: 297 uniq (115+/182-), conflicts 0 | PCOS-US: 1914 uniq (775+/1139-), conflicts 0 | PCOSGen: 1966 uniq (828+/1138-), conflicts 11 | clusters shared across datasets: 65 | image-split test images with a train duplicate: PCOS-US 0.8%, PCOSGen 16.8%
+t<= 2 | OvUS-301: 295 uniq (113+/182-), conflicts 0 | PCOS-US: 1852 uniq (756+/1096-), conflicts 0 | PCOSGen: 1418 uniq (597+/821-), conflicts 20 | clusters shared across datasets: 79 | image-split test images with a train duplicate: PCOS-US 5.4%, PCOSGen 44.1%
+t<= 4 | OvUS-301: 295 uniq (113+/182-), conflicts 0 | PCOS-US: 1649 uniq (698+/951-), conflicts 0 | PCOSGen: 917 uniq (345+/572-), conflicts 21 | clusters shared across datasets: 72 | image-split test images with a train duplicate: PCOS-US 17.7%, PCOSGen 65.2%
+t<= 6 | OvUS-301: 294 uniq (112+/182-), conflicts 0 | PCOS-US: 1236 uniq (567+/669-), conflicts 0 | PCOSGen: 609 uniq (211+/398-), conflicts 23 | clusters shared across datasets: 50 | image-split test images with a train duplicate: PCOS-US 39.6%, PCOSGen 76.3%
+t<= 8 | OvUS-301: 282 uniq (106+/176-), conflicts 4 | PCOS-US: 736 uniq (375+/361-), conflicts 0 | PCOSGen: 403 uniq (130+/273-), conflicts 17 | clusters shared across datasets: 27 | image-split test images with a train duplicate: PCOS-US 63.9%, PCOSGen 84.0%
+t<=10 | OvUS-301: 237 uniq (91+/146-), conflicts 16 | PCOS-US: 367 uniq (226+/141-), conflicts 1 | PCOSGen: 273 uniq (73+/200-), conflicts 20 | clusters shared across datasets: 16 | image-split test images with a train duplicate: PCOS-US 81.1%, PCOSGen 89.3%
+t<=12 | OvUS-301: 140 uniq (57+/83-), conflicts 6 | PCOS-US: 148 uniq (107+/41-), conflicts 1 | PCOSGen: 170 uniq (40+/130-), conflicts 12 | clusters shared across datasets: 6 | image-split test images with a train duplicate: PCOS-US 91.0%, PCOSGen 93.0%
+t<=14 | OvUS-301: 58 uniq (20+/38-), conflicts 4 | PCOS-US: 61 uniq (53+/8-), conflicts 1 | PCOSGen: 89 uniq (22+/67-), conflicts 4 | clusters shared across datasets: 3 | image-split test images with a train duplicate: PCOS-US 96.0%, PCOSGen 95.4%
+
+Chosen tau = 6. Clusters with conflicting labels dropped: 24 (223 images).
+
+=== FINAL COUNTS (after dropping conflicts) ===
+OvUS-301: images 301 (+116 / -185), unique clusters 294 (+112 / -182)
+PCOS-US: images 1913 (+770 / -1143), unique clusters 1233 (+564 / -669)
+   per fold (images +/-): 0:154/229, 1:154/229, 2:154/229, 3:154/228, 4:154/228
+PCOSGen: images 2014 (+849 / -1165), unique clusters 585 (+196 / -389)
+   per fold (images +/-): 0:315/231, 1:121/241, 2:170/231, 3:122/231, 4:121/231

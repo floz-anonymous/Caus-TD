@@ -1,0 +1,15 @@
+# Versions used for all runs reported in the paper (Python 3.11).
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+scikit-learn==1.9.1
+pillow==13.0.0
+imagehash==4.3.2
+openpyxl==3.1.5
+pyyaml==6.0.3
+rarfile==4.5            # scripts/00_extract_ovus.py; needs an unrar, unar or 7z executable on the PATH
+timm==1.0.31            # PromptMatch baseline
+open_clip_torch==4.2.2  # AttrGuide baseline
+matplotlib==3.11.2      # analysis/figs

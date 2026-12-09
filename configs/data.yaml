@@ -1,0 +1,44 @@
+# Set CAUSTD_DATA (downloaded datasets) and CAUSTD_OUT (all outputs) before running.
+# ---------------------------------------------------------------------------
+# Dataset locations and labeling rules. Edit the paths, then run
+#   python scripts/01_build_manifest.py --config configs/data.yaml
+# ---------------------------------------------------------------------------
+root: $CAUSTD_DATA
+out_dir: $CAUSTD_OUT
+
+datasets:
+  PCOS-US:                         # Kaggle (Choudhari 2022). ONLY the train folder is used.
+    type: folders
+    path: $CAUSTD_DATA/pcos_us/data/train
+    classes: {infected: 1, notinfected: 0}
+
+  PCOSGen:                         # Auto-PCOS challenge: train (Zenodo 14592001) + test (14591782)
+    type: table
+    releases:
+      - images: $CAUSTD_DATA/pcosgen_train/images
+        labels: $CAUSTD_DATA/pcosgen_train/class_label.xlsx
+      - images: $CAUSTD_DATA/pcosgen_test/images
+        labels: "$CAUSTD_DATA/pcosgen_test/class label.csv"
+    name_col: imagePath            # column holding the image file name
+    rename:                        # raw headers (incl. the dataset's typo "polycsytic") -> short names
+      "Class label (whether the ultrasound images appears normal or has some abnormality)": general
+      "Class label (whether polycsytic ovary is visible or not visible)": pco
+    # Label rule: PCOM+ = abnormal AND PCO visible; PCOM- = normal AND
+    # PCO not visible. Dropped: abnormal without visible PCO (1,935 + 505), 2 contradictory normal+visible
+    # rows (test), 1 empty 'Unknown' row (train). Expected: 909 positive / 1,317 negative before dedup.
+    positive: 'general == "Appears abnormal" and pco == "Visible"'
+    negative: 'general == "Appears normal" and pco == "Not-visible"'
+
+  OvUS-301:                        # Borna et al. 2025 (github.com/HananSaadat/ovarian_ultrasound_dataset)
+    type: folders
+    path: $CAUSTD_DATA/ovarian_ultrasound_dataset/extracted
+    classes: {PCO: 1, Dominant_Follicle: 0, Normal: 0}
+    external_only: true            # never used for training, synthesis or model selection
+
+dedup:
+  tau: 6                           # pHash Hamming threshold (calibrated on OvUS-301, see README)
+folds: 5
+fold_seed: 2026
+val_fraction: 0.2                  # of each training portion (cluster-level)
+labeled_fraction: 0.2              # of the remaining training portion (cluster-level)
+image_cache_size: 288              # images are cached as grayscale squares of this size

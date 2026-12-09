@@ -1,0 +1,33 @@
+{
+  "_status": "DRAFT attribute table derived from the AttrGuide method description; not clinically reviewed. Results using it are provisional.",
+  "_template": "an ultrasound image showing {attr}",
+  "classes": {
+    "normal": [
+      "normal sized ovary",
+      "few scattered follicles",
+      "dominant follicle present",
+      "follicles of varying sizes",
+      "normal stromal echogenicity",
+      "homogeneous ovarian stroma",
+      "fewer than twenty follicles",
+      "no peripheral follicle crowding",
+      "corpus luteum present",
+      "normal ovarian volume",
+      "random follicle distribution"
+    ],
+    "pcom": [
+      "multiple small peripheral follicles",
+      "string of pearls follicle arrangement",
+      "twenty or more follicles per ovary",
+      "follicles 2 to 9 mm in diameter",
+      "enlarged ovarian volume",
+      "increased central stromal echogenicity",
+      "increased stromal area",
+      "absence of a dominant follicle",
+      "peripherally displaced follicles",
+      "rounded enlarged ovary",
+      "hyperechoic dense stroma",
+      "numerous uniform small cysts"
+    ]
+  }
+}
